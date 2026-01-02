@@ -27,7 +27,16 @@ export class EmployeeListComponent implements OnInit {
   constructor(private _employeeService : EmployeeService) { }
 
   ngOnInit() {
-    this.employees = this._employeeService.getEmployees();
-  }
+    //this.employees = this._employeeService.getEmployees();
+    this._employeeService.getEmployees()
+         .subscribe(data => this.employees = data); ////'data' in LHS is argument in function and 'this.employees = data' is the body of the function
+ 
+ 
+         //here we are calling the Get method by calling getEmployee() and this method returns observalbe(data)
+         //So, to receive data we need to subscribe to it.
+         //once we subscribe the observable the employee data arrives asynchronously
+         //We assign that data to our class property using the fat arrow(=>)syntax
+ 
+        }
 
 }
